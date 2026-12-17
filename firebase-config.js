@@ -1,11 +1,10 @@
-// Firebase web app configuration for the QuickShare project.
-// The Firebase web config (including apiKey) is not a database password.
-// Access to your saved data is protected by Firebase Authentication + Database Rules.
+
+// Firebase configuration for QuickShare
 
 export const firebaseConfig = {
   apiKey: "AIzaSyDZLTwcfP4DskqzTs8eTcXbQLhOcZS6gbU",
   authDomain: "quickshare-cloud.firebaseapp.com",
-  databaseURL: "PASTE_YOUR_REALTIME_DATABASE_URL_HERE",
+  databaseURL: "https://quickshare-cloud-default-rtdb.firebaseio.com",
   projectId: "quickshare-cloud",
   storageBucket: "quickshare-cloud.firebasestorage.app",
   messagingSenderId: "1050528281144",
