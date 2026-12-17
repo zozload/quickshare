@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="A private cloud clipboard for moving text and links between your devices.">
+  <title>QuickShare — Your cloud clipboard</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%234f7cff'/%3E%3Cpath d='M35 24h30a7 7 0 0 1 7 7v43a7 7 0 0 1-7 7H35a7 7 0 0 1-7-7V31a7 7 0 0 1 7-7zm-9 14h-2a6 6 0 0 0-6 6v35a6 6 0 0 0 6 6h28' fill='none' stroke='white' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="QuickShare home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="7" y="3" width="13" height="16" rx="2"></rect><path d="M4 7v12a2 2 0 0 0 2 2h10M10 8h7M10 12h7"></path></svg>
+      </span>
+      <span>QuickShare<span class="brand-dot">.</span></span>
+    </a>
+    <div class="topbar-right">
+      <span class="privacy-label"><span class="status-dot"></span> Private clipboard</span>
+      <button id="signOutBtn" class="button button-quiet button-small hidden" type="button">Sign out</button>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="hero">
+      <div class="eyebrow"><span class="eyebrow-line"></span> YOUR STUFF, ON EVERY DEVICE</div>
+      <h1>Your clipboard,<br><span>wherever you go.</span></h1>
+      <p class="hero-copy">Save a link, note, code or message on one device. Copy it on another. Simple, fast and private to your account.</p>
+    </section>
+
+    <section id="authSection" class="panel auth-panel" aria-labelledby="authTitle">
+      <div class="panel-heading">
+        <div class="panel-icon"><svg viewBox="0 0 24 24"><path d="M5 10V7a7 7 0 0 1 14 0v3M4 10h16v11H4z"></path><circle cx="12" cy="15" r="1.5"></circle></svg></div>
+        <div>
+          <h2 id="authTitle">Welcome to QuickShare</h2>
+          <p>Sign in with the same account on all your devices.</p>
+        </div>
+      </div>
+
+      <div class="auth-tabs" role="tablist" aria-label="Account options">
+        <button id="loginTab" class="auth-tab active" type="button" role="tab" aria-selected="true">Sign in</button>
+        <button id="registerTab" class="auth-tab" type="button" role="tab" aria-selected="false">Create account</button>
+      </div>
+
+      <form id="authForm" class="form-stack">
+        <label for="emailInput">Email address</label>
+        <input id="emailInput" type="email" autocomplete="email" placeholder="you@example.com" maxlength="254" required>
+        <label for="passwordInput">Password</label>
+        <input id="passwordInput" type="password" autocomplete="current-password" placeholder="At least 6 characters" minlength="6" required>
+        <button id="authSubmitBtn" class="button button-primary button-full" type="submit">Sign in <span aria-hidden="true">→</span></button>
+      </form>
+      <button id="resetPasswordBtn" class="text-button" type="button">Forgot your password?</button>
+      <p id="authMessage" class="message" role="status" aria-live="polite"></p>
+      <div class="secure-note"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6z"></path><path d="m9 12 2 2 4-4"></path></svg> Your saved items are only accessible after signing in to your account.</div>
+    </section>
+
+    <section id="workspaceSection" class="workspace hidden" aria-label="Your QuickShare clipboard">
+      <div class="workspace-heading">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span> YOUR PERSONAL SPACE</div>
+          <h2>My clipboard</h2>
+          <p id="accountLabel" class="account-label"></p>
+        </div>
+        <div class="sync-indicator"><span class="status-dot"></span><span id="syncStatus">Connecting…</span></div>
+      </div>
+
+      <div id="databaseSetupNotice" class="notice hidden" role="alert">
+        <strong>One setup step remains</strong>
+        <p>Add your Firebase Realtime Database URL to <code>firebase-config.js</code>, then upload the updated file to GitHub. See the included README.</p>
+      </div>
+
+      <section class="panel composer-panel" aria-labelledby="newItemTitle">
+        <div class="composer-title-row">
+          <div>
+            <h3 id="newItemTitle">Save something new</h3>
+            <p>It will appear on your other signed-in devices.</p>
+          </div>
+          <span class="add-symbol" aria-hidden="true">＋</span>
+        </div>
+        <form id="itemForm" class="form-stack">
+          <label for="itemTitle">Title <span class="optional">(optional)</span></label>
+          <input id="itemTitle" type="text" maxlength="100" placeholder="e.g. Website link, project code, note">
+          <label for="itemText">Text or link</label>
+          <textarea id="itemText" rows="5" maxlength="20000" placeholder="Paste or type anything you want to access on another device…" required></textarea>
+          <div class="composer-footer">
+            <span id="characterCount" class="character-count">0 / 20,000</span>
+            <button id="saveItemBtn" class="button button-primary" type="submit">Save to cloud <span aria-hidden="true">↗</span></button>
+          </div>
+        </form>
+        <p id="itemMessage" class="message" role="status" aria-live="polite"></p>
+      </section>
+
+      <div class="items-toolbar">
+        <div>
+          <h3>Saved items <span id="itemCount" class="count-pill">0</span></h3>
+          <p>Copy on this device, then paste anywhere.</p>
+        </div>
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+          <input id="searchInput" type="search" placeholder="Search items…" aria-label="Search saved items">
+        </div>
+      </div>
+
+      <div id="itemsList" class="items-list" aria-live="polite">
+        <div class="loading-state"><span class="spinner"></span> Loading your saved items…</div>
+      </div>
+      <p class="footer-note">QuickShare keeps each account's clipboard separate. Sign in with the same email and password on your PC and phone.</p>
+    </section>
+
+    <footer class="site-footer">
+      <span>QuickShare</span><span>Made for moving things between your devices.</span>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
